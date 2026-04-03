@@ -1,0 +1,127 @@
+:root {
+  --font-base: "Sora", "Avenir Next", "Segoe UI", sans-serif;
+
+  --color-bg: #f0f6f8;
+  --color-surface: rgba(255, 255, 255, 0.88);
+  --color-surface-soft: #f7fbfc;
+  --color-text: #102132;
+  --color-muted: #587089;
+  --color-border: rgba(16, 33, 50, 0.12);
+  --color-grid: #dce8ef;
+
+  --color-primary: #0f766e;
+  --color-primary-2: #0ea5a2;
+  --color-primary-soft: rgba(15, 118, 110, 0.13);
+  --color-income: #1f9d57;
+  --color-expense: #d94848;
+  --color-warning: #f3a735;
+
+  --shadow-sm: 0 10px 22px rgba(16, 33, 50, 0.1);
+  --shadow-md: 0 22px 44px rgba(16, 33, 50, 0.16);
+}
+
+body[data-theme="dark"] {
+  --color-bg: #081521;
+  --color-surface: rgba(15, 27, 43, 0.85);
+  --color-surface-soft: #13243a;
+  --color-text: #e5eef9;
+  --color-muted: #93acc4;
+  --color-border: rgba(168, 197, 224, 0.18);
+  --color-grid: #2a4058;
+  --color-primary-soft: rgba(15, 118, 110, 0.26);
+  --shadow-sm: 0 14px 26px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 26px 50px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 8% 8%, rgba(14, 165, 162, 0.2), transparent 38%),
+    radial-gradient(circle at 92% 14%, rgba(243, 167, 53, 0.15), transparent 28%),
+    linear-gradient(160deg, #edf5f8 0%, #f6fafc 58%, #f2f7fb 100%);
+  line-height: 1.45;
+}
+
+body[data-theme="dark"] {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(14, 165, 162, 0.2), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(243, 167, 53, 0.12), transparent 30%),
+    linear-gradient(160deg, #081521 0%, #0d1a2b 60%, #091726 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(58px);
+}
+
+body::before {
+  width: 320px;
+  height: 320px;
+  left: -120px;
+  top: 40vh;
+  background: rgba(14, 165, 162, 0.14);
+  animation: floatBlobA 16s ease-in-out infinite;
+}
+
+body::after {
+  width: 280px;
+  height: 280px;
+  right: -90px;
+  top: 18vh;
+  background: rgba(243, 167, 53, 0.14);
+  animation: floatBlobB 14s ease-in-out infinite;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@keyframes floatBlobA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(30px, -16px, 0);
+  }
+}
+
+@keyframes floatBlobB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-24px, 24px, 0);
+  }
+}
